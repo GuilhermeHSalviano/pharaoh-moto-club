@@ -9,9 +9,12 @@ import { getEventsByAuthor } from "../api/config/services/eventService";
 import ThereIsNothingToRender from "../components/ThereIsNothingToRender";
 import { EventCard } from "../components/EventCard";
 import type { EventByAuthor } from "../types/globalTypes";
+import { useNavigate } from "react-router";
+import styled from "styled-components";
 
 export default function SelectEventForEdition() {
   const claims = useContext(ClaimsContext);
+  const navigate = useNavigate();
 
   const { data: eventsByAuthor } = useQuery({
     queryKey: ["eventsByAuthor", claims?.memberId],
@@ -21,13 +24,16 @@ export default function SelectEventForEdition() {
     },
   });
 
-  const eventsList = eventsByAuthor.map((eventItem: EventByAuthor) =>{
+  const eventsList = eventsByAuthor?.map((eventItem: EventByAuthor) =>{
     return(
-      <EventCard 
-        date={eventItem.beginningOfEvent}
-        description={eventItem.title}
-        eventId={String(eventItem.eventId)}
-      ></EventCard>
+      <CardContainer onClick={()=> navigate(`/event/edit/${eventItem.eventId}`)}>
+        <EventCard
+        key={eventItem.eventId}
+          date={eventItem.beginningOfEvent}
+          description={eventItem.title}
+          eventId={String(eventItem.eventId)}
+        ></EventCard>
+      </CardContainer>
     );
   });
 
@@ -45,3 +51,9 @@ export default function SelectEventForEdition() {
     </MainBackgroundDiv>
   );
 }
+
+const CardContainer = styled.ul`
+  display: flex;
+  justify-content: center;
+  width: 100%;
+`;

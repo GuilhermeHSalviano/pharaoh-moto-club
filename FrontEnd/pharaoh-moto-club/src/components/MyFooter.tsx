@@ -2,7 +2,7 @@ import styled from "styled-components";
 import { colors } from "../styles/colors";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faCalendarPlus, faPenToSquare
+  faCalendarPlus, faPenToSquare, faGridHorizontal
 } from "@fortawesome/free-solid-svg-icons";
 import { sizes } from "../styles/sizes";
 import { fonts } from "../styles/fonts";
@@ -18,9 +18,13 @@ export function MyFooter() {
         <CalendarAddIcon icon={faCalendarPlus}></CalendarAddIcon>
         <Iconlabel>Criar evento</Iconlabel>
       </IconContainer>
+      <IconContainer onClick={()=> navigate("/dashboard")}>
+        <EditEventIcon icon={faGridHorizontal}></EditEventIcon>
+        <Iconlabel>Dashboard</Iconlabel>
+      </IconContainer>
       <IconContainer onClick={()=> navigate("/eventsByAuthor")}>
         <EditEventIcon icon={faPenToSquare}></EditEventIcon>
-        <Iconlabel>Editar meus eventos</Iconlabel>
+        <Iconlabel>Editar eventos</Iconlabel>
       </IconContainer>
     </Footer>
   );

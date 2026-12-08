@@ -19,8 +19,8 @@ export function StateContainer({ state, cities }: State) {
     if (visible) {
       return cities.map((city) => {
         return (
-          <CityContainer key={city.city}>
-            <CityName onClick={()=> navigate(`/cityEvents/${city.cityId}`, {state: city.city})}>{city.city}</CityName>
+          <CityContainer key={city.city} onClick={()=> navigate(`/cityEvents/${city.cityId}`, {state: city.city})}>
+            <CityName>{city.city}</CityName>
             <GreaterThan icon={faGreaterThan}></GreaterThan>
           </CityContainer>
         );

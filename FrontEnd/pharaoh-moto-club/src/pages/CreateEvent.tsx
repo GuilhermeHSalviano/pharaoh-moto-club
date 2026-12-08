@@ -20,6 +20,7 @@ import { MainButton } from "../components/MainButton";
 import type { NewEvent, CityFromIbge, TypeOfEvent} from "../types/globalTypes";
 import { ClaimsContext } from "../components/ClaimsContext";
 import { useNavigate } from "react-router";
+import { CreateAndEditEventStyles } from "../styles/styles";
 
 export default function CreateEvent() {
   const [titleInput, setTitleInput] = useState("");
@@ -223,21 +224,15 @@ export default function CreateEvent() {
   );
 }
 
-const TitleInputContainer = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  margin-bottom: 1em;
-  padding: 1em 1em 0 1em;
-  width: 100%;
-`;
+const TitleInputContainer = styled.div(
+  {...CreateAndEditEventStyles.TitleInputContainer}
+)
+    
 
-const Title = styled.h2`
-  align-self: flex-start;
-  color: ${colors.titleInDarkBackground};
-  font-family: ${fonts.labelFont};
-  font-size: 1.5em;
-  width: 100%;
-`;
+
+const Title = styled.h2(
+  {...CreateAndEditEventStyles.Title}
+)
 
 const GeneralHorizontalContainer = styled.div`
   display: flex;

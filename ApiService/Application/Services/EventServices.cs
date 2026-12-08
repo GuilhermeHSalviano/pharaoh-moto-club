@@ -77,7 +77,7 @@ namespace Services {
 
         public List<StateAndItsCities> GetAllFutureEventStatesFromDb() {
             var states = _context.Event
-                .Where(c => c.BeginningOfEvent > BrazilTime.Now().Date)
+                .Where(c => c.BeginningOfEvent >= BrazilTime.Now().Date)
                 .Select(s => new { s.State, s.StateId })
                 .Distinct()
                 .ToList();
@@ -98,7 +98,7 @@ namespace Services {
 
         public List<CityWithId> GetAllFutureEventCitiesFromDb(string state) {
             var result = _context.Event
-                .Where(c => c.BeginningOfEvent > BrazilTime.Now().Date && c.State == state)
+                .Where(c => c.BeginningOfEvent >= BrazilTime.Now().Date && c.State == state)
                 .Select(s => new { s.City, s.CityId })
                 .Distinct()
                 .ToList();

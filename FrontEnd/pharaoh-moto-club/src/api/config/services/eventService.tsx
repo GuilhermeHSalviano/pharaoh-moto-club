@@ -53,6 +53,18 @@ export async function createNewEvent(newEvent: NewEvent) {
   }
 }
 
+export async function editEvent(eventId: string, authorId: number, event: NewEvent) {
+  try {
+    const result = await mainApiClient.put(`/events/edit/${eventId}/${authorId}`, event);
+    return result.data;
+  } catch (error) {
+    if (axios.isAxiosError(error)) {
+      alert(error.response?.data?.message ?? "Não foi possível salvar as alterações.");
+    }
+    throw error;
+  }
+}
+
 export async function getEventsByAuthor(authorId: number){
   try{
     const result = await mainApiClient.get(`/events/member/${authorId}`);
