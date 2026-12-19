@@ -11,6 +11,7 @@ import CreateEvent from "./pages/CreateEvent.tsx";
 import type { Claims } from "./types/globalTypes.tsx";
 import SelectEventForEdition from "./pages/SelectEventForEdition.tsx";
 import EditEvent from "./pages/EditEvent.tsx";
+import ChangePassword from "./pages/ChangePassword.tsx";
 
 
 export function MyRoutes() {
@@ -29,6 +30,7 @@ export function MyRoutes() {
         <Route path="/event/:eventId" element={<SelectedEvent />} />
         <Route path="/eventsByAuthor" element={<SelectEventForEdition />} />
         <Route path="/event/edit/:eventId" element={<EditEvent/>} />
+        <Route path="/change-password" element={<ChangePassword />} />
         <Route />
       </Routes>
     </ClaimsContext>

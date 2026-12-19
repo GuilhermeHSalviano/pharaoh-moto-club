@@ -84,6 +84,7 @@ builder.Services.AddScoped<EditEvent>();
 builder.Services.AddScoped<CommentServices>();
 builder.Services.AddScoped<EventAttendantServices>();
 builder.Services.AddScoped<TypeOfEventServices>();
+builder.Services.AddScoped<ChangePasswordService>();
 builder.Services.AddHttpContextAccessor();
 
 

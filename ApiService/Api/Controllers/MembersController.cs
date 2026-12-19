@@ -12,12 +12,25 @@ namespace pharaoh_moto_club.Controllers {
     [ApiController]
     public class MembersController : ControllerBase {
         public MemberServices _memberServices;
+        public ChangePasswordService _changePasswordService;
         public IConfiguration _configuration;
     
 
-        public MembersController( MemberServices memberServices, IConfiguration configuration) {
+        public MembersController(MemberServices memberServices, ChangePasswordService changePasswordService, IConfiguration configuration) {
             _memberServices = memberServices;
+            _changePasswordService = changePasswordService;
             _configuration = configuration;
+        }
+
+        [HttpPost("change-password")]
+        public async Task<IActionResult> ChangePassword(ChangePasswordDto model) {
+            try {
+                await _changePasswordService.ChangePasswordAsync(model.CurrentPassword, model.NewPassword);
+                return NoContent();
+            }
+            catch (MemberNotAllowed error) {
+                return Unauthorized(new { message = error.Message });
+            }
         }
 
         [HttpPost]
